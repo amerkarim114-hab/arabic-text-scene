@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نص على منظر - صفحة عربية</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0a0d10; color:#eaf0ee;
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", sans-serif; }
+  .scene { position:relative; height:100vh; min-height:600px; overflow:hidden;
+    background: linear-gradient(180deg,#0f1b28 0%, #1d3346 30%, #3c5a63 52%, #8fa88f 70%, #cbb98a 84%, #e6d6a8 100%); }
+  .sun { position:absolute; left:22%; top:46%; width:180px; height:180px; border-radius:50%;
+    background: radial-gradient(circle, #fff3cf 0%, #ffdd9a 45%, rgba(255,220,150,0) 72%); filter: blur(2px); }
+  svg { position:absolute; left:0; right:0; bottom:0; width:100%; height:52%; }
+  .line { position:absolute; right:8%; top:22%; max-width:min(680px, 78vw); text-align:right; z-index:5; }
+  .line .kicker { font-size:12px; letter-spacing:.3em; color:#ffe9bd; opacity:.85; margin-bottom:16px; }
+  .line h1 { margin:0; font-size:clamp(30px,5.4vw,58px); line-height:1.45; font-weight:700;
+    text-shadow:0 4px 34px rgba(0,0,0,.45); }
+  .line h1 em { font-style:normal; color:#ffe1a6; }
+  .line p { margin:18px 0 0; font-size:16px; line-height:1.95; color:#e7ece4; opacity:.9; max-width:520px; }
+  .edit { position:absolute; left:0; right:0; bottom:26px; z-index:6; display:flex; gap:10px; justify-content:center; padding:0 20px; }
+  .edit input { width:min(560px,80vw); background:rgba(8,14,18,.62); border:1px solid rgba(255,255,255,.26);
+    color:#f4f7f2; border-radius:12px; padding:12px 16px; font-size:16px; font-family:inherit; outline:none; backdrop-filter:blur(6px); }
+  .edit button { background:#f0e2bd; color:#1a2418; border:0; border-radius:12px; padding:12px 20px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .note { position:absolute; left:0; right:0; top:22px; text-align:center; font-size:12px; color:#e9f0e6; opacity:.65; z-index:6; }
+  .panel { background:#0d1114; padding:76px 24px; }
+  .inner { max-width:900px; margin:0 auto; }
+  h2 { font-size:clamp(22px,3.2vw,30px); margin:0 0 16px; }
+  .inner p { color:#b9c4bf; line-height:1.95; font-size:15.5px; }
+  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:30px; }
+  .rule { border:1px solid #232b2c; background:#12181a; border-radius:16px; padding:20px; }
+  .rule h3 { margin:0 0 8px; font-size:16px; color:#f0e2bd; }
+  .rule p { margin:0; font-size:14px; color:#9fb0a9; line-height:1.8; }
+  footer { text-align:center; padding:28px 20px 44px; color:#5f6b66; font-size:12.5px; background:#0d1114; }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="note">اكتب سطرك في الأسفل، يظهر على المنظر</div>
+  <div class="sun"></div>
+  <div class="line">
+    <div class="kicker">نص على منظر</div>
+    <h1 id="headline">الهدوء ليس غياب الصوت،<br><em>بل قدرتك على سماع نفسك</em></h1>
+    <p>سطر واحد فوق منظر طبيعي، بلا موسيقى ولا حركة كاميرا. الصفحة تعرض الفكرة كما تظهر في المقطع: النص هو البطل، والمنظر خلفية تتنفس.</p>
+  </div>
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#39514f" opacity=".85" d="M0,420 L0,250 L120,196 L240,238 L360,180 L480,226 L600,168 L720,220 L840,176 L960,232 L1080,190 L1200,240 L1200,420 Z"/>
+    <path fill="#26383a" opacity=".92" d="M0,420 L0,318 L150,270 L300,312 L450,262 L600,308 L750,266 L900,314 L1050,272 L1200,316 L1200,420 Z"/>
+    <path fill="#16211f" d="M0,420 L0,368 L200,338 L400,366 L600,336 L800,368 L1000,340 L1200,370 L1200,420 Z"/>
+  </svg>
+  <div class="edit">
+    <input id="txt" type="text" value="الهدوء ليس غياب الصوت، بل قدرتك على سماع نفسك" maxlength="90" aria-label="النص">
+    <button id="go">اعرض</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="inner">
+    <h2>لماذا يعمل النص القصير على المنظر</h2>
+    <p>المنظر يمنح العين راحة، والنص يمنحها سببا للتوقف. إذا طال النص انقلب المنظر إلى خلفية مزخرفة، وإذا كان المنظر قويا وحده صار المقطع لقطة جميلة بلا رسالة. التوازن في ثلاث نقاط.</p>
+    <div class="rules">
+      <div class="rule"><h3>سطران كحد أقصى</h3><p>أكثر من سطرين يدفع العين للقراءة بدل المشاهدة، ويضيع المنظر.</p></div>
+      <div class="rule"><h3>النص في الثلث الأعلى</h3><p>السماء فضاء فارغ، والأرض تفاصيل. النص يحتاج الفضاء.</p></div>
+      <div class="rule"><h3>تباين بلا إطار</h3><p>ظل خفيف حول الحروف يكفي. الصندوق الأسود يقطع المنظر ويقتل الإحساس.</p></div>
+    </div>
+  </div>
+</div>
+<footer>صفحة واحدة من مقطع منظر بنص عربي. HTML و CSS فقط، بلا صور ولا مكتبات.</footer>
+<script>
+(function () {
+  var input = document.getElementById('txt');
+  var head = document.getElementById('headline');
+  function show() {
+    var t = (input.value || '').trim();
+    if (!t) { head.textContent = 'اكتب سطرا أولا'; return; }
+    var parts = t.split(/[,،]/);
+    if (parts.length > 1) {
+      head.innerHTML = '';
+      var a = document.createElement('span'); a.textContent = parts[0].trim() + '،';
+      var br = document.createElement('br');
+      var em = document.createElement('em'); em.textContent = parts.slice(1).join('،').trim();
+      head.appendChild(a); head.appendChild(br); head.appendChild(em);
+    } else {
+      head.textContent = t;
+    }
+  }
+  input.addEventListener('input', show);
+  document.getElementById('go').addEventListener('click', show);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(); });
+})();
+</script>
+</body>
+</html>
